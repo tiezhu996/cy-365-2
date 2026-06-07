@@ -30,3 +30,11 @@ export interface OverviewResponse {
   kpis: KpiItem[];
   records: OperationRecord[];
 }
+
+export interface KpiTrendResponse {
+  label: string;
+  dates: string[];
+  values: number[];
+  unit: string;
+  error?: string;
+}

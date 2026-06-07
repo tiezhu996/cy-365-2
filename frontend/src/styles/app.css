@@ -148,6 +148,84 @@ body {
   font-weight: 700;
 }
 
+.metric-card-clickable {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 60px color-mix(in srgb, #1f1830 14%, transparent);
+}
+
+.metric-card-clickable:active {
+  transform: translateY(0);
+}
+
+.metric-card-clickable:focus-visible {
+  outline: 2px solid #6a4eb2;
+  outline-offset: 2px;
+}
+
+.trend-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, calc(100vw - 40px));
+  background: color-mix(in srgb, #f7f4ff 86%, white 14%);
+  border: 1px solid color-mix(in srgb, #1f1830 13%, transparent);
+  border-radius: 12px;
+  box-shadow: 0 24px 70px color-mix(in srgb, #1f1830 20%, transparent);
+  overflow: hidden;
+}
+
+.trend-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid color-mix(in srgb, #1f1830 10%, transparent);
+  background: color-mix(in srgb, #f7f4ff 92%, white 8%);
+}
+
+.trend-modal-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f1830;
+}
+
+.trend-modal-content {
+  padding: 24px;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trend-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+}
+
+.trend-error {
+  text-align: center;
+  color: #c62828;
+}
+
+.trend-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.trend-point {
+  cursor: pointer;
+}
+
 @media (max-width: 860px) {
   .topbar {
     align-items: flex-start;

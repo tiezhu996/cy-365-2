@@ -111,3 +111,26 @@ OVERVIEW = {
 
 def get_overview():
     return OVERVIEW
+
+
+def get_kpi_trend(label):
+    trend_data = {
+        "今日处理": [88, 92, 85, 100, 96, 98, 104],
+        "预约/订单": [32, 35, 38, 36, 39, 42, 40],
+        "履约率": [87, 88, 90, 89, 91, 92, 92],
+        "待处理": [6, 7, 5, 8, 9, 7, 9],
+    }
+
+    if label not in trend_data:
+        return {"error": "KPI not found"}
+
+    from datetime import date, timedelta
+    today = date.today()
+    dates = [(today - timedelta(days=6 - i)).strftime("%m-%d") for i in range(7)]
+
+    return {
+        "label": label,
+        "dates": dates,
+        "values": trend_data[label],
+        "unit": "%" if label == "履约率" else ""
+    }
